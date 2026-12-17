@@ -71,7 +71,7 @@ const FeaturedProjectCard = ({ project, onOpenLightbox }) => {
                   />
                 </div>
               )}
-              <div>
+              <div className="min-w-0">
                 <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#77716B]">
                   {project.category}
                 </span>
@@ -251,7 +251,7 @@ const ProjectsSection = ({ projects }) => {
   const regular = filtered.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="py-20 md:py-28 px-6 bg-[#F5F1EB] border-y border-[#DED5CA]">
+    <section id="projects" className="py-14 md:py-24 px-5 sm:px-6 bg-[#F5F1EB] border-y border-[#DED5CA] overflow-x-clip">
       <ScrollSection className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <SectionHeader

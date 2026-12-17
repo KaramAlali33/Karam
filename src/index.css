@@ -5,9 +5,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 76px;
     background-color: #E8DCCB;
     color: #252525;
+    overflow-x: clip;
   }
 
   body {
@@ -16,7 +17,8 @@
     color: #252525;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6 {

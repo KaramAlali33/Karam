@@ -8,7 +8,7 @@ const SectionHeader = ({ index, eyebrow, title, subtitle, dark = false }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-12 md:mb-14"
+      className="mb-8 md:mb-12"
     >
       <div className="flex items-center gap-3 mb-3">
         <span

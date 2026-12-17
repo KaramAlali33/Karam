@@ -58,7 +58,7 @@ const Navbar = ({ activeSection }) => {
   };
 
   const handlePointerMove = (e) => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || e.pointerType === 'touch' || window.innerWidth < 768) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -90,11 +90,15 @@ const Navbar = ({ activeSection }) => {
         }}
         className={`pointer-events-auto relative mx-auto rounded-full border transition-[max-width,background-color,box-shadow] duration-300 overflow-hidden ${
           isScrolled
-            ? 'max-w-4xl bg-[#F5F1EB]/92 backdrop-blur-md border-[#DED5CA] shadow-[0_14px_34px_rgba(37,37,37,0.12),inset_0_1px_0_rgba(255,255,255,0.75)]'
-            : 'max-w-6xl bg-[#F5F1EB]/82 backdrop-blur-sm border-[#DED5CA]/90 shadow-[0_8px_22px_rgba(37,37,37,0.06),inset_0_1px_0_rgba(255,255,255,0.65)]'
+            ? 'max-w-[calc(100%-1.5rem)] sm:max-w-xl md:max-w-4xl bg-[#F5F1EB]/92 backdrop-blur-md border-[#DED5CA] shadow-[0_12px_28px_rgba(37,37,37,0.10),inset_0_1px_0_rgba(255,255,255,0.75)]'
+            : 'max-w-full md:max-w-6xl bg-[#F5F1EB]/82 backdrop-blur-sm border-[#DED5CA]/90 shadow-[0_6px_18px_rgba(37,37,37,0.05),inset_0_1px_0_rgba(255,255,255,0.65)]'
         }`}
       >
-        <div className="px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+        <div
+          className={`px-3 sm:px-4 flex items-center justify-between gap-2 transition-[padding] duration-300 ${
+            isScrolled ? 'py-1.5 md:py-2' : 'py-2'
+          }`}
+        >
           {/* 3D Flip Brand */}
           <Motion.a
             href="#home"
@@ -110,7 +114,7 @@ const Navbar = ({ activeSection }) => {
                 hover: { rotateY: 180, scale: 1.08 },
               }}
               transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-              className="h-7 w-auto object-contain"
+              className="h-6 md:h-7 w-auto object-contain"
             />
             <span className="font-display text-sm font-bold tracking-tight text-[#252525]">
               {profile.brand}

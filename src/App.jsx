@@ -79,38 +79,38 @@ const Portfolio = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#E8DCCB] text-[#252525] antialiased">
+      <div className="min-h-screen bg-[#E8DCCB] text-[#252525] antialiased overflow-x-clip">
         <Navbar activeSection={activeSection} />
 
         {/* ═══════ HERO SECTION ═══════ */}
-        <section id="home" className="pt-32 pb-20 md:pt-40 md:pb-28 px-6 bg-[#E8DCCB]">
+        <section id="home" className="pt-24 pb-14 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 px-5 sm:px-6 bg-[#E8DCCB] overflow-x-clip">
           <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <Motion.div
                 initial="hidden"
                 animate="visible"
                 variants={fadeInUp}
                 custom={0}
-                className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1"
+                className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1 min-w-0"
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F1EB] border border-[#DED5CA] text-xs font-medium text-[#77716B] mb-6">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F1EB] border border-[#DED5CA] text-xs font-medium text-[#77716B] mb-4 md:mb-6">
                   <MapPin className="w-3.5 h-3.5 text-[#252525]" />
                   <span>{profile.location} · Open to opportunities</span>
                 </div>
 
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#252525] leading-[1.1] mb-4">
+                <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#252525] leading-[1.12] mb-3 md:mb-4">
                   Hi, I&apos;m {profile.name}.
                 </h1>
 
-                <p className="font-display text-lg sm:text-xl font-semibold text-[#77716B] mb-5">
+                <p className="font-display text-base sm:text-xl font-semibold text-[#77716B] mb-4 md:mb-5">
                   {profile.title}
                 </p>
 
-                <p className="text-base sm:text-lg text-[#77716B] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                <p className="text-sm sm:text-lg text-[#77716B] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6 md:mb-8">
                   {profile.heroSummary}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-9">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-7 md:mb-9">
                   <a
                     href="#projects"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[#252525] text-[#F5F1EB] hover:bg-[#3a3734] transition-all duration-200 hover:-translate-y-0.5"
@@ -166,12 +166,12 @@ const Portfolio = () => {
                 custom={0.12}
                 className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2"
               >
-                <div className="relative w-64 sm:w-72 lg:w-[300px]">
+                <div className="relative w-56 sm:w-72 lg:w-[300px] mr-3 sm:mr-0">
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[10rem] rounded-b-2xl border border-[#BFA990] bg-[#DED5CA]/70"
+                    className="absolute inset-0 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 rounded-t-[10rem] rounded-b-2xl border border-[#BFA990] bg-[#DED5CA]/70"
                   />
-                  <div className="relative h-80 sm:h-[360px] lg:h-[385px] rounded-t-[10rem] rounded-b-2xl overflow-hidden border border-[#DED5CA] bg-[#F5F1EB] p-2 shadow-[0_14px_38px_rgba(37,37,37,0.08)]">
+                  <div className="relative h-72 sm:h-[360px] lg:h-[385px] rounded-t-[10rem] rounded-b-2xl overflow-hidden border border-[#DED5CA] bg-[#F5F1EB] p-2 shadow-[0_14px_38px_rgba(37,37,37,0.08)]">
                     <div className="w-full h-full rounded-t-[9.5rem] rounded-b-xl overflow-hidden bg-[#E8DCCB]">
                       <img
                         src={profile.photo}
@@ -188,9 +188,9 @@ const Portfolio = () => {
         </section>
 
         {/* ═══════ ABOUT SECTION ═══════ */}
-        <section id="about" className="py-16 md:py-24 px-6 bg-[#F5F1EB] border-y border-[#DED5CA]">
+        <section id="about" className="py-14 md:py-20 px-5 sm:px-6 bg-[#F5F1EB] border-y border-[#DED5CA] overflow-x-clip">
           <ScrollSection className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
               <Motion.div
                 initial="hidden"
                 whileInView="visible"
@@ -226,7 +226,7 @@ const Portfolio = () => {
         </section>
 
         {/* ═══════ SKILLS SECTION ═══════ */}
-        <section id="skills" className="py-20 md:py-28 px-6 bg-[#E8DCCB]">
+        <section id="skills" className="py-14 md:py-24 px-5 sm:px-6 bg-[#E8DCCB] overflow-x-clip">
           <ScrollSection className="max-w-6xl mx-auto">
             <SectionHeader
               index="02"
@@ -275,7 +275,7 @@ const Portfolio = () => {
         </section>
 
         {/* ═══════ EXPERIENCE SECTION (DARK CONTRAST) ═══════ */}
-        <section id="experience" className="py-20 md:py-28 px-6 bg-[#252525] text-[#F5F1EB]">
+        <section id="experience" className="py-14 md:py-24 px-5 sm:px-6 bg-[#252525] text-[#F5F1EB] overflow-x-clip">
           <ScrollSection className="max-w-6xl mx-auto">
             <SectionHeader
               index="03"
@@ -353,7 +353,7 @@ const Portfolio = () => {
         <ProjectsSection projects={projects} />
 
         {/* ═══════ EDUCATION & CERTIFICATIONS SECTION ═══════ */}
-        <section id="education" className="py-20 md:py-28 px-6 bg-[#E8DCCB]">
+        <section id="education" className="py-14 md:py-24 px-5 sm:px-6 bg-[#E8DCCB] overflow-x-clip">
           <ScrollSection className="max-w-6xl mx-auto">
             <SectionHeader
               index="05"
@@ -453,7 +453,7 @@ const Portfolio = () => {
         </section>
 
         {/* ═══════ CONTACT & FOOTER ═══════ */}
-        <footer id="contact" className="bg-[#252525] text-[#DED5CA] pt-14 pb-8 px-6 border-t border-[#DED5CA]/10">
+        <footer id="contact" className="bg-[#252525] text-[#DED5CA] pt-12 pb-8 px-5 sm:px-6 border-t border-[#DED5CA]/10 overflow-x-clip">
           <div className="max-w-6xl mx-auto">
             <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-[#DED5CA]/12">
               {/* Brand & Summary */}
